@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0c0c1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WordScramble">
+  <meta name="description" content="A fun word scramble game with countries and animals for ages 5-15">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>WordScramble - Fun Learning Game</title>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="floating-shapes"></div>
+
+  <div class="container">
+    <div id="screen-home" class="screen glass-card active">
+      <div class="logo">
+        <span class="logo-icon">🧩</span>
+        <h1>WordScramble</h1>
+        <p>Unscramble the fun!</p>
+      </div>
+
+      <div class="section-title">Choose Category</div>
+      <div class="grid-2">
+        <button class="btn btn-category selected" data-category="countries">
+          <span class="emoji">🌍</span>
+          Countries
+        </button>
+        <button class="btn btn-category" data-category="animals">
+          <span class="emoji">🐾</span>
+          Animals
+        </button>
+      </div>
+
+      <div class="section-title" style="margin-top:20px">Difficulty</div>
+      <div id="age-group-info" class="age-group-info"></div>
+      <div class="grid-4">
+        <button class="btn btn-difficulty selected" data-difficulty="easy">
+          <span class="level-label">😊 Easy</span>
+          <span class="level-desc">Ages 5-7</span>
+        </button>
+        <button class="btn btn-difficulty" data-difficulty="moderate">
+          <span class="level-label">🙂 Moderate</span>
+          <span class="level-desc">Ages 8-10</span>
+        </button>
+        <button class="btn btn-difficulty" data-difficulty="hard">
+          <span class="level-label">😤 Hard</span>
+          <span class="level-desc">Ages 11-13</span>
+        </button>
+        <button class="btn btn-difficulty" data-difficulty="champion">
+          <span class="level-label">🏆 Champion</span>
+          <span class="level-desc">Ages 14-15</span>
+        </button>
+      </div>
+
+      <button id="btn-start" class="btn btn-start">🚀 Start Game</button>
+    </div>
+
+    <div id="screen-game" class="screen glass-card">
+      <button id="btn-back-home" class="btn btn-back">← Back</button>
+
+      <div class="game-header">
+        <span id="game-category" class="game-category">🌍 Countries</span>
+        <div class="game-info">
+          <span>🏆 <span id="score-display" class="score-val">0</span></span>
+          <span id="timer-text">60s</span>
+        </div>
+      </div>
+
+      <div class="round-info">
+        <span id="round-counter">Round 1/10</span>
+        <span> · </span>
+        <span id="game-difficulty">Easy</span>
+      </div>
+
+      <div class="timer-bar">
+        <div id="timer-fill" class="timer-fill" style="width:100%"></div>
+      </div>
+
+      <div class="scrambled-word">
+        <div id="scrambled-letters" class="scrambled-letters"></div>
+      </div>
+
+      <div id="hint-display" class="hint-display"></div>
+
+      <div class="input-area">
+        <input type="text" id="answer-input" class="answer-input"
+               placeholder="Type answer here..." autocomplete="off" autocorrect="off" autocapitalize="char" spellcheck="false">
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+
+      <div class="action-buttons">
+        <button id="btn-submit" class="btn btn-submit">✅ Check</button>
+        <button id="btn-hint" class="btn btn-hint">💡 Hint (<span id="hint-count">0/3</span>)</button>
+        <button id="btn-skip" class="btn btn-skip">⏭ Skip</button>
+      </div>
+    </div>
+
+    <div id="screen-result" class="screen glass-card result-screen">
+      <div id="result-icon" class="result-icon">🏆</div>
+      <div id="result-title" class="result-title">Amazing!</div>
+      <div id="result-subtitle" class="result-subtitle"></div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span id="result-score" class="stat-value">0</span>
+          <span class="stat-label">Score</span>
+        </div>
+        <div class="stat-item">
+          <span id="result-correct" class="stat-value">0/10</span>
+          <span class="stat-label">Correct</span>
+        </div>
+        <div class="stat-item">
+          <span id="result-skipped" class="stat-value">0</span>
+          <span class="stat-label">Skipped</span>
+        </div>
+        <div class="stat-item">
+          <span id="result-accuracy" class="stat-value">0%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+      </div>
+
+      <div class="result-buttons">
+        <button id="btn-replay" class="btn btn-replay">🔄 Play Again</button>
+        <button id="btn-menu" class="btn btn-menu">🏠 Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/words.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

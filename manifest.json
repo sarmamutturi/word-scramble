@@ -1,0 +1,18 @@
+{
+  "name": "WordScramble - Fun Learning Game",
+  "short_name": "WordScramble",
+  "description": "A fun word scramble game with countries and animals for ages 5-15",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0c0c1d",
+  "theme_color": "#6C5CE7",
+  "orientation": "portrait",
+  "categories": ["education", "games", "puzzle"],
+  "lang": "en",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
